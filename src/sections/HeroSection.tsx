@@ -27,8 +27,8 @@ export function HeroSection() {
           width={MEDIA_ASSETS.hero.width}
           height={MEDIA_ASSETS.hero.height}
           alt=""
+          loading="eager"
           fetchPriority="high"
-          decoding="async"
           className="hero__bg-img"
         />
         <div className="hero__grid-lines" />
@@ -111,8 +111,8 @@ export function HeroSection() {
                 width={MEDIA_ASSETS.coach2.width}
                 height={MEDIA_ASSETS.coach2.height}
                 alt="Sculpted strength athlete lifting heavy iron dumbbells in dramatic chiaroscuro light at MUSCLE DYNAMIC GYM"
+                loading="eager"
                 fetchPriority="high"
-                decoding="async"
                 className="hero__athlete-img"
               />
               <div className="hero__athlete-fade" aria-hidden="true" />

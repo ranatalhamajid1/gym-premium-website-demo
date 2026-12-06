@@ -2752,11 +2752,11 @@ code {
   color: var(--accent-forge-bright);
 }
 
-/* Floating WhatsApp Action */
+/* Floating WhatsApp Action — positioned cleanly above Netlify free-tier badge */
 .floating-wa {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right, 0px));
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  bottom: max(4.35rem, calc(env(safe-area-inset-bottom, 0px) + 4.35rem));
   z-index: 80;
   display: inline-flex;
   align-items: center;
