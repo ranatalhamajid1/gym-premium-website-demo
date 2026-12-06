@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local env and secrets
+.env
+.env.*
+!.env.example
+
+# Netlify local state
+.netlify/
+
+# Temporary and editor files
+*.local
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+raw-assets/
