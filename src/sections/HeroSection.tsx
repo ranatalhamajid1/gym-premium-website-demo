@@ -1,16 +1,26 @@
-import { ArrowDownRight, ChevronDown } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { MEDIA_ASSETS } from '../assets/media';
 import { Hero3DCanvas } from '../components/Hero3DCanvas';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { useTilt3D } from '../hooks/useTilt3D';
 
+const MARQUEE_ITEMS = [
+  'STRENGTH & CONDITIONING',
+  'BODYBUILDING IRON',
+  'PERSONAL COACHING',
+  'FUNCTIONAL TURF',
+  'HIIT PERFORMANCE',
+  'REAL TRANSFORMATION',
+  'MUSCLE DYNAMIC GYM'
+];
+
 export function HeroSection() {
-  const frameTiltRef = useTilt3D<HTMLDivElement>({ maxTiltDeg: 5, perspectivePx: 1200, scale: 1.01 });
+  const athleteTiltRef = useTilt3D<HTMLDivElement>({ maxTiltDeg: 4, perspectivePx: 1400, scale: 1.01 });
 
   return (
     <section id="hero" className="hero" aria-label="MUSCLE DYNAMIC GYM introduction">
-      {/* Architectural photographic backdrop */}
+      {/* Subtle architectural blueprint grid & volumetric backdrop */}
       <div className="hero__backdrop" aria-hidden="true">
         <img
           src={MEDIA_ASSETS.hero.src}
@@ -21,32 +31,49 @@ export function HeroSection() {
           decoding="async"
           className="hero__bg-img"
         />
+        <div className="hero__grid-lines" />
         <div className="hero__vignette" />
         <div className="hero__grain" />
       </div>
 
-      {/* Real-time 3D forged-steel kinetic plate sculpture & lighting field */}
+      {/* Real-time 3D forged-steel kinetic rings & volumetric orange rim lighting */}
       <Hero3DCanvas />
+
+      {/* Left vertical editorial social spine (inspired by flagship athletic studio grids) */}
+      <aside className="hero__social-rail" aria-label="Social channels">
+        {SITE_CONFIG.socials.map((social) => (
+          <a
+            key={social.label}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero__social-link mono-code"
+            aria-label={`${SITE_CONFIG.brand.name} on ${social.label}`}
+          >
+            {social.label.slice(0, 2).toUpperCase()}
+          </a>
+        ))}
+      </aside>
 
       <div className="container hero__content">
         <div className="hero__grid">
-          {/* Editorial typography & conversion column */}
+          {/* Left Column: Monumental Split-Color Display Typography + Dual CTAs */}
           <div className="hero__primary">
             <div className="hero__masthead">
-              <span className="hero__masthead-bar" aria-hidden="true" />
+              <span className="hero__masthead-dot" aria-hidden="true" />
               <span className="hero__masthead-brand" translate="no">
                 {SITE_CONFIG.brand.name}
               </span>
-              <span className="hero__masthead-divider" aria-hidden="true">/</span>
-              <span className="hero__masthead-role">{SITE_CONFIG.brand.eyebrow}</span>
+              <span className="hero__masthead-sep" aria-hidden="true">·</span>
+              <span className="hero__masthead-role">TRAIN WITH PURPOSE</span>
             </div>
 
             <h1 className="hero__headline">
-              <span className="hero__headline-line hero__headline-line--solid">
-                {SITE_CONFIG.hero.headlineLines[0]}
+              <span className="hero__headline-line hero__headline-line--accent">
+                STRONGER
               </span>
-              <span className="hero__headline-line hero__headline-line--metallic">
-                {SITE_CONFIG.hero.headlineLines[1]}
+              <span className="hero__headline-line hero__headline-line--solid">
+                EVERYDAY.
               </span>
             </h1>
 
@@ -61,60 +88,54 @@ export function HeroSection() {
                 {SITE_CONFIG.hero.primaryCta}
               </WhatsAppButton>
 
-              <a href="#programs" className="btn btn--steel btn--lg">
+              <a href="#programs" className="btn btn--edge btn--lg">
                 <span>{SITE_CONFIG.hero.secondaryCta}</span>
                 <ArrowDownRight size={18} aria-hidden="true" />
               </a>
             </div>
+
+            {/* Compact discipline chips */}
+            <ul className="hero__discipline-tags" aria-label="Core club disciplines">
+              {SITE_CONFIG.hero.pillars.map((pillar) => (
+                <li key={pillar}>{pillar}</li>
+              ))}
+            </ul>
           </div>
 
-          {/* 3D foreground architectural visual composition */}
-          <div className="hero__stage-wrap">
-            <div ref={frameTiltRef} className="hero__3d-card">
-              <div className="hero__3d-card-bezel" aria-hidden="true" />
-              <div className="hero__3d-card-media">
-                <img
-                  src={MEDIA_ASSETS.strength.src}
-                  width={MEDIA_ASSETS.strength.width}
-                  height={MEDIA_ASSETS.strength.height}
-                  alt="Heavy knurled Olympic barbell prepared with calibrated iron plates at MUSCLE DYNAMIC GYM"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <div className="hero__3d-card-glint" aria-hidden="true" />
-              </div>
+          {/* Right Column: Dramatic Sculptural Athlete Visual emerging from obsidian shadow */}
+          <div className="hero__athlete-stage">
+            <div ref={athleteTiltRef} className="hero__athlete-frame">
+              <div className="hero__athlete-glow" aria-hidden="true" />
+              <img
+                src={MEDIA_ASSETS.coach2.src}
+                width={MEDIA_ASSETS.coach2.width}
+                height={MEDIA_ASSETS.coach2.height}
+                alt="Sculpted strength athlete lifting heavy iron dumbbells in dramatic chiaroscuro light at MUSCLE DYNAMIC GYM"
+                fetchPriority="high"
+                decoding="async"
+                className="hero__athlete-img"
+              />
+              <div className="hero__athlete-fade" aria-hidden="true" />
 
-              <div className="hero__3d-card-plate">
-                <div className="hero__3d-card-meta">
-                  <span className="mono-code">IRON FLOOR · 01</span>
-                  <span className="hero__3d-status">
-                    <span className="status-dot" aria-hidden="true" />
-                    ACCEPTING NEW MEMBERS
-                  </span>
-                </div>
-                <p className="hero__3d-card-caption">
-                  Strength, discipline, transformation, and performance engineered for serious training.
-                </p>
+              {/* Floating minimalist architectural telemetry badge */}
+              <div className="hero__athlete-tag">
+                <span className="status-dot" aria-hidden="true" />
+                <span className="mono-code">IRON · HYPERTROPHY · COACHING</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Architectural discipline index rail */}
-        <div className="hero__footer-rail">
-          <ul className="hero__pillars" aria-label="Core training disciplines">
-            {SITE_CONFIG.hero.pillars.map((pillar) => (
-              <li key={pillar} className="hero__pillar">
-                <span className="hero__pillar-tick" aria-hidden="true" />
-                <span>{pillar}</span>
-              </li>
-            ))}
-          </ul>
-
-          <a href="#programs" className="hero__scroll-cue" aria-label="Scroll to Training Programs">
-            <span className="mono-code">SCROLL</span>
-            <ChevronDown size={16} aria-hidden="true" />
-          </a>
+      {/* Kinetic Full-Width Architectural Marquee Strip */}
+      <div className="hero-marquee" aria-hidden="true">
+        <div className="hero-marquee__track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="hero-marquee__item">
+              <span className="hero-marquee__diamond" />
+              <span>{item}</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

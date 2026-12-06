@@ -26,7 +26,7 @@ export function WhatsAppIcon({ size = 18 }: WhatsAppIconProps) {
 interface WhatsAppButtonProps {
   message: string;
   children: ReactNode;
-  variant?: 'primary' | 'steel' | 'ghost';
+  variant?: 'primary' | 'steel' | 'edge' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   ariaLabel?: string;
@@ -50,7 +50,7 @@ export function WhatsAppButton({
       aria-label={ariaLabel}
       className={`btn btn--${variant} btn--${size} ${className}`.trim()}
     >
-      <WhatsAppIcon size={size === 'lg' ? 19 : 17} />
+      <WhatsAppIcon size={size === 'lg' ? 19 : 16} />
       <span>{children}</span>
     </a>
   );

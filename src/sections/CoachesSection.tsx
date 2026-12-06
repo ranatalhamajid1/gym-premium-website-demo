@@ -1,7 +1,8 @@
 import { Calendar, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { MEDIA_ASSETS } from '../assets/media';
-import { WhatsAppButton } from '../components/WhatsAppButton';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppIcon } from '../components/WhatsAppButton';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export function CoachesSection() {
@@ -17,9 +18,9 @@ export function CoachesSection() {
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <p className="section-kicker">Floor Leadership</p>
+            <p className="section-kicker">Meet Our Experts</p>
             <h2 id="coaches-heading" className="section-title">
-              {SITE_CONFIG.coaches.sectionTitle}
+              <span className="text-accent">MEET THE TEAM</span> DRIVING YOUR TRANSFORMATION.
             </h2>
           </div>
           <div>
@@ -31,15 +32,31 @@ export function CoachesSection() {
           </div>
         </div>
 
-        <div className="coaches-lookbook">
-          {SITE_CONFIG.coaches.profiles.map((coach, index) => {
+        <div className="experts-grid">
+          {SITE_CONFIG.coaches.profiles.map((coach, idx) => {
             const portrait = MEDIA_ASSETS[coach.imageKey];
+            const waUrl = buildWhatsAppUrl(
+              `Hi ${SITE_CONFIG.brand.name}, I would like to book a 1-on-1 Personal Training consultation for ${coach.role}.`
+            );
+
             return (
-              <article
-                key={coach.id}
-                className={`coach-card coach-card--slot-${index + 1}`}
-              >
-                <div className="coach-card__portrait">
+              <article key={coach.id} className="expert-frame">
+                <header className="expert-frame__head">
+                  <div>
+                    <h3 className="expert-frame__name">{coach.name}</h3>
+                    <p className="expert-frame__role mono-code">{coach.role}</p>
+                  </div>
+                  <div className="intensity-squares" aria-hidden="true">
+                    {[0, 1, 2].map((sq) => (
+                      <span
+                        key={sq}
+                        className={`intensity-squares__sq ${sq <= idx ? 'is-lit' : ''}`}
+                      />
+                    ))}
+                  </div>
+                </header>
+
+                <div className="expert-frame__media">
                   <img
                     src={portrait.src}
                     width={portrait.width}
@@ -48,37 +65,30 @@ export function CoachesSection() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="coach-card__scrim" aria-hidden="true" />
-                  <div className="coach-card__portrait-tag mono-code">
-                    {coach.isSampleProfile ? 'SAMPLE PROFILE · EDITABLE' : coach.role}
-                  </div>
+                  <div className="expert-frame__scrim" aria-hidden="true" />
+
+                  <span className="expert-frame__sample mono-code">
+                    SAMPLE · EDITABLE
+                  </span>
+
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="expert-frame__wa-dock"
+                    aria-label={`Book Personal Training with ${coach.name} on WhatsApp`}
+                  >
+                    <WhatsAppIcon size={16} />
+                    <span>Book 1-on-1</span>
+                  </a>
                 </div>
 
-                <div className="coach-card__body">
-                  <p className="coach-card__role">{coach.role}</p>
-                  <h3 className="coach-card__name">{coach.name}</h3>
-                  <p className="coach-card__specialty">{coach.specialty}</p>
-                  <p className="coach-card__bio">{coach.bio}</p>
-
-                  <ul className="coach-card__tags" aria-label={`${coach.name} specialties`}>
-                    {coach.focusTags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-
-                  <div className="coach-card__meta">
+                <div className="expert-frame__body">
+                  <p className="expert-frame__bio">{coach.bio}</p>
+                  <div className="expert-frame__meta">
                     <Calendar size={14} aria-hidden="true" />
                     <span>{coach.availability}</span>
                   </div>
-
-                  <WhatsAppButton
-                    message={`Hi ${SITE_CONFIG.brand.name}, I would like to book a Personal Training consultation for ${coach.role}.`}
-                    variant="steel"
-                    size="sm"
-                    className="coach-card__cta"
-                  >
-                    Book Personal Training
-                  </WhatsAppButton>
                 </div>
               </article>
             );

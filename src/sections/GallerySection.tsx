@@ -5,13 +5,15 @@ import { MEDIA_ASSETS } from '../assets/media';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export function GallerySection() {
+  const [featuredIndex, setFeaturedIndex] = useState<number>(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const { ref: sectionRef, visible } = useScrollReveal<HTMLElement>(0.08);
 
   const items = SITE_CONFIG.gallery.items;
-  const activeItem = lightboxIndex !== null ? items[lightboxIndex] : null;
+  const featuredItem = items[featuredIndex] ?? items[0];
+  const activeLightbox = lightboxIndex !== null ? items[lightboxIndex] : null;
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -52,56 +54,90 @@ export function GallerySection() {
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <p className="section-kicker">Club Atmosphere</p>
+            <p className="section-kicker">Explore Our Gym</p>
             <h2 id="gallery-heading" className="section-title">
-              {SITE_CONFIG.gallery.sectionTitle}
+              EXPLORE <span className="text-accent">THE IRON FLOOR.</span>
             </h2>
           </div>
           <p className="section-lead">{SITE_CONFIG.gallery.sectionSubtitle}</p>
         </div>
 
-        <div className="gallery-mosaic">
-          {items.map((item, idx) => {
-            const media = MEDIA_ASSETS[item.imageKey];
-            return (
-              <figure key={item.id} className={`gallery-frame gallery-frame--${item.span}`}>
-                <button
-                  type="button"
-                  className="gallery-frame__button"
-                  aria-label={`Inspect ${item.title} — ${item.zone}`}
-                  onClick={(e) => openLightbox(idx, e.currentTarget)}
-                >
-                  <img
-                    src={media.src}
-                    width={media.width}
-                    height={media.height}
-                    alt={item.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="gallery-frame__overlay" aria-hidden="true">
-                    <span className="gallery-frame__expand">
-                      <Expand size={16} />
-                    </span>
-                    <div className="gallery-frame__meta">
-                      <span className="mono-code gallery-frame__zone">{item.zone}</span>
-                      <span className="gallery-frame__title">{item.title}</span>
+        {/* Cinematic Widescreen Featured Floor Banner (Inspired by Image 1 & 2 showcase) */}
+        <div className="gallery-showcase">
+          <button
+            type="button"
+            className="gallery-showcase__hero"
+            aria-label={`Open full-screen preview of ${featuredItem.title}`}
+            onClick={(e) => openLightbox(featuredIndex, e.currentTarget)}
+          >
+            <img
+              key={featuredItem.id}
+              src={MEDIA_ASSETS[featuredItem.imageKey].src}
+              width={MEDIA_ASSETS[featuredItem.imageKey].width}
+              height={MEDIA_ASSETS[featuredItem.imageKey].height}
+              alt={featuredItem.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="gallery-showcase__scrim" aria-hidden="true" />
+            <div className="gallery-showcase__hud">
+              <div className="gallery-showcase__top">
+                <span className="mono-code gallery-showcase__zone">{featuredItem.zone}</span>
+                <span className="gallery-showcase__expand">
+                  <Expand size={16} aria-hidden="true" />
+                  <span className="mono-code">FULLSCREEN VIEW</span>
+                </span>
+              </div>
+              <div className="gallery-showcase__bottom">
+                <h3>{featuredItem.title}</h3>
+                <p>{featuredItem.caption}</p>
+              </div>
+            </div>
+          </button>
+
+          {/* Flush 6-Zone Architectural Strip */}
+          <div className="gallery-strip" role="list" aria-label="Facility zones">
+            {items.map((item, idx) => {
+              const media = MEDIA_ASSETS[item.imageKey];
+              const isCurrent = idx === featuredIndex;
+              return (
+                <div key={item.id} role="listitem" className={`gallery-thumb ${isCurrent ? 'is-current' : ''}`}>
+                  <button
+                    type="button"
+                    className="gallery-thumb__btn"
+                    aria-pressed={isCurrent}
+                    aria-label={`Show ${item.title} — ${item.zone}`}
+                    onClick={() => setFeaturedIndex(idx)}
+                  >
+                    <div className="gallery-thumb__img-wrap">
+                      <img
+                        src={media.src}
+                        width={media.width}
+                        height={media.height}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
-                  </div>
-                </button>
-              </figure>
-            );
-          })}
+                    <div className="gallery-thumb__meta">
+                      <span className="mono-code">{item.zone}</span>
+                      <strong>{item.title}</strong>
+                    </div>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Accessible Full-Screen Lightbox Viewer */}
-      {activeItem && lightboxIndex !== null && (
+      {/* Accessible Full-Screen Lightbox Dialog */}
+      {activeLightbox && lightboxIndex !== null && (
         <div
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${activeItem.title} — Gallery preview`}
+          aria-label={`${activeLightbox.title} — Gallery preview`}
           onClick={(e) => {
             if (e.target === e.currentTarget) setLightboxIndex(null);
           }}
@@ -110,9 +146,9 @@ export function GallerySection() {
             <div className="lightbox__bar">
               <div>
                 <span className="mono-code lightbox__counter">
-                  {String(lightboxIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')} · {activeItem.zone}
+                  {String(lightboxIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')} · {activeLightbox.zone}
                 </span>
-                <h3 className="lightbox__title">{activeItem.title}</h3>
+                <h3 className="lightbox__title">{activeLightbox.title}</h3>
               </div>
               <button
                 ref={closeButtonRef}
@@ -127,15 +163,15 @@ export function GallerySection() {
 
             <div className="lightbox__stage">
               <img
-                src={MEDIA_ASSETS[activeItem.imageKey].src}
-                width={MEDIA_ASSETS[activeItem.imageKey].width}
-                height={MEDIA_ASSETS[activeItem.imageKey].height}
-                alt={activeItem.imageAlt}
+                src={MEDIA_ASSETS[activeLightbox.imageKey].src}
+                width={MEDIA_ASSETS[activeLightbox.imageKey].width}
+                height={MEDIA_ASSETS[activeLightbox.imageKey].height}
+                alt={activeLightbox.imageAlt}
               />
             </div>
 
             <div className="lightbox__footer">
-              <p className="lightbox__caption">{activeItem.caption}</p>
+              <p className="lightbox__caption">{activeLightbox.caption}</p>
               <div className="lightbox__controls">
                 <button
                   type="button"
