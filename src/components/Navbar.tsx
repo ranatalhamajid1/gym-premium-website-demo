@@ -4,23 +4,31 @@ import { SITE_CONFIG } from '../config/site';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppButton } from './WhatsAppButton';
 
+const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Programs', href: '#programs' },
+  { label: 'Why Us', href: '#why-us' },
+  { label: 'Coaches', href: '#coaches' },
+  { label: 'Membership', href: '#membership' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Schedule', href: '#schedule' }
+] as const;
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 28);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = SITE_CONFIG.navigation.map((item) => item.href.replace('#', ''));
-    const elements = sectionIds
+    const ids = NAV_LINKS.map((item) => item.href.replace('#', ''));
+    const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
@@ -47,9 +55,7 @@ export function Navbar() {
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false);
-      }
+      if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -61,63 +67,63 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`site-header ${scrolled ? 'site-header--scrolled' : ''} ${menuOpen ? 'site-header--menu-open' : ''}`.trim()}
-      >
+      <header className={`pill-header-wrap ${scrolled ? 'is-scrolled' : ''}`}>
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
 
-        <div className="container site-header__inner">
-          <a
-            href="#hero"
-            className="site-header__brand"
-            aria-label="MUSCLE DYNAMIC GYM — Back to top"
-            onClick={() => setMenuOpen(false)}
-          >
-            <BrandLogo size="sm" />
-          </a>
-
-          <nav className="site-nav" aria-label="Primary navigation">
-            <ul className="site-nav__list">
-              {SITE_CONFIG.navigation.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className={`site-nav__link ${activeId === item.href ? 'is-active' : ''}`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="site-header__actions">
-            <WhatsAppButton
-              message={SITE_CONFIG.whatsappPresets.joinClub}
-              variant="primary"
-              size="sm"
-              className="site-header__cta"
+        <div className="container">
+          <div className={`pill-nav ${scrolled ? 'pill-nav--scrolled' : ''} ${menuOpen ? 'pill-nav--open' : ''}`.trim()}>
+            <a
+              href="#hero"
+              className="pill-nav__brand"
+              aria-label="MUSCLE DYNAMIC GYM — Back to top"
+              onClick={() => setMenuOpen(false)}
             >
-              Join the Club
-            </WhatsAppButton>
+              <BrandLogo size="sm" />
+            </a>
 
-            <button
-              type="button"
-              className="mobile-menu-toggle"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav-drawer"
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-            </button>
+            <nav className="pill-nav__links" aria-label="Primary navigation">
+              <ul>
+                {NAV_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className={`pill-nav__link ${activeId === item.href ? 'is-active' : ''}`}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="pill-nav__actions">
+              <WhatsAppButton
+                message={SITE_CONFIG.whatsappPresets.joinClub}
+                variant="primary"
+                size="sm"
+                className="pill-nav__cta"
+              >
+                Join the Gym
+              </WhatsAppButton>
+
+              <button
+                type="button"
+                className="mobile-menu-toggle"
+                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav-drawer"
+                onClick={() => setMenuOpen((prev) => !prev)}
+              >
+                {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full-Viewport Solid Architectural Drawer (sibling to header so backdrop-filter never traps fixed positioning) */}
+      {/* Solid Full-Viewport Mobile Navigation Sheet */}
       <div
         id="mobile-nav-drawer"
         className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}
@@ -125,7 +131,7 @@ export function Navbar() {
       >
         <nav className="mobile-drawer__nav" aria-label="Mobile navigation">
           <ul className="mobile-drawer__list">
-            {SITE_CONFIG.navigation.map((item) => (
+            {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
@@ -137,10 +143,22 @@ export function Navbar() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="#contact"
+                tabIndex={menuOpen ? 0 : -1}
+                className="mobile-drawer__link"
+                onClick={() => setMenuOpen(false)}
+              >
+                Contact
+              </a>
+            </li>
           </ul>
 
           <div className="mobile-drawer__footer">
-            <p className="mobile-drawer__tagline">{SITE_CONFIG.brand.tagline}</p>
+            <p className="mobile-drawer__tagline">
+              Train stronger, move better, and build your legacy at MUSCLE DYNAMIC GYM.
+            </p>
             <WhatsAppButton
               message={SITE_CONFIG.whatsappPresets.joinClub}
               variant="primary"

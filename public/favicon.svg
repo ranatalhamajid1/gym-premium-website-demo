@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="8" fill="#07080A"/>
-  <rect x="2" y="2" width="60" height="60" rx="6" stroke="#2D323B" stroke-width="2"/>
-  <path d="M9 45V17H15.5L21 29.5L26.5 17H33V45H27.5V28L22.2 39.2H19.8L14.5 28V45H9Z" fill="#F4F1EA"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M37.5 17H47.5C52.5 17 55.5 20.2 55.5 25.5V36.5C55.5 41.8 52.5 45 47.5 45H37.5V17ZM43.5 22.5V39.5H47C48.9 39.5 49.8 38.4 49.8 36V26C49.8 23.6 48.9 22.5 47 22.5H43.5Z" fill="#FF5500"/>
-  <rect x="9" y="49.5" width="46.5" height="3.5" fill="#FF5500"/>
+  <rect width="64" height="64" rx="16" fill="#101114"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+  <path d="M12 44V20H18.5L24.5 32.5L30.5 20H37V44H31.5V29.5L26 40.5H23L17.5 29.5V44H12Z" fill="#F5F3EF"/>
+  <path d="M44.5 18L39 33H46L41.5 46L54 29H46.5L51 18H44.5Z" fill="#F04B20"/>
 </svg>

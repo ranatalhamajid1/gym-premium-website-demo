@@ -1,113 +1,85 @@
-import { useState } from 'react';
-import { Clock, Flame } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Flame } from 'lucide-react';
 import { SITE_CONFIG, type TrainingProgram } from '../config/site';
 import { MEDIA_ASSETS } from '../assets/media';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-function getIntensityDots(intensity: TrainingProgram['intensity']): number {
-  switch (intensity) {
-    case 'Peak Intensity':
-      return 3;
-    case 'High Output':
-    case 'Tailored 1-on-1':
-      return 2;
-    default:
-      return 1;
-  }
-}
-
 export function ProgramsSection() {
-  const [activeFilter, setActiveFilter] = useState<'ALL' | 'STRENGTH' | 'COACHING' | 'CONDITIONING'>('ALL');
-  const { ref: sectionRef, visible } = useScrollReveal<HTMLElement>(0.06);
+  const [selectedId, setSelectedId] = useState<string>(SITE_CONFIG.programs[0].id);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const { ref, visible } = useScrollReveal<HTMLElement>(0.08);
 
-  const visiblePrograms = SITE_CONFIG.programs.filter((program) => {
-    if (activeFilter === 'ALL') return true;
-    if (activeFilter === 'STRENGTH') {
-      return program.id === 'strength-conditioning' || program.id === 'bodybuilding';
-    }
-    if (activeFilter === 'COACHING') {
-      return program.id === 'personal-training' || program.id === 'weight-loss-transformation';
-    }
-    return program.id === 'functional-fitness' || program.id === 'hiit-performance';
-  });
+  const selectedProgram: TrainingProgram =
+    SITE_CONFIG.programs.find((p) => p.id === selectedId) ?? SITE_CONFIG.programs[0];
+
+  const scrollTrack = (direction: 'prev' | 'next') => {
+    const node = trackRef.current;
+    if (!node) return;
+    const step = Math.min(440, node.clientWidth * 0.8);
+    node.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth'
+    });
+  };
 
   return (
     <section
       id="programs"
-      ref={sectionRef}
-      className={`section programs ${visible ? 'is-revealed' : ''}`}
+      ref={ref}
+      className={`section programs-section ${visible ? 'is-revealed' : ''}`}
       aria-labelledby="programs-heading"
     >
       <div className="container">
-        {/* Header Bar with Filter Controls (inspired by crisp editorial service grid) */}
-        <div className="programs-head">
+        <div className="programs-header-row">
           <div>
-            <p className="section-kicker">Core Services</p>
-            <h2 id="programs-heading" className="section-title">
-              <span className="text-accent">EVERYTHING YOU NEED</span> TO GET STRONGER.
+            <p className="editorial-label">Training Programs</p>
+            <h2 id="programs-heading" className="section-heading">
+              UNLEASH YOUR POTENTIAL: <span className="text-accent">PREMIUM TRAINING</span> TAILORED FOR YOU.
             </h2>
+            <p className="section-sub">
+              Six structured training tracks designed to match every discipline—from compound barbell power to targeted bodybuilding and sustainable fat-loss transformation.
+            </p>
           </div>
 
-          <div className="programs-head__right">
-            <div className="programs-filter-group" role="group" aria-label="Filter training programs">
-              {(['ALL', 'STRENGTH', 'COACHING', 'CONDITIONING'] as const).map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  aria-pressed={activeFilter === filter}
-                  className={`filter-chip ${activeFilter === filter ? 'is-active' : ''}`}
-                  onClick={() => setActiveFilter(filter)}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
-
-            <WhatsAppButton
-              message={SITE_CONFIG.whatsappPresets.generalEnquiry}
-              variant="edge"
-              size="sm"
+          <div className="carousel-arrows" aria-label="Scroll training programs">
+            <button
+              type="button"
+              className="arrow-circle arrow-circle--dark"
+              aria-label="Scroll programs left"
+              onClick={() => scrollTrack('prev')}
             >
-              Ask About Programs
-            </WhatsAppButton>
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="arrow-circle arrow-circle--orange"
+              aria-label="Scroll programs right"
+              onClick={() => scrollTrack('next')}
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
           </div>
         </div>
 
-        {/* High-Contrast Architectural Discipline Cards (Monochrome-to-Color reveal + 3-square intensity header) */}
-        <div className="services-grid">
-          {visiblePrograms.map((program, idx) => {
+        {/* Horizontal Rounded Photographic Showcase Track (Primary Reference 4 Signature) */}
+        <div ref={trackRef} className="programs-track" role="list" aria-label="Training programs">
+          {SITE_CONFIG.programs.map((program) => {
             const media = MEDIA_ASSETS[program.imageKey];
-            const litDots = getIntensityDots(program.intensity);
-            const isHeroSpan = activeFilter === 'ALL' && (idx === 0 || idx === 3);
-
+            const isSelected = program.id === selectedProgram.id;
             return (
               <article
                 key={program.id}
-                className={`service-frame ${isHeroSpan ? 'service-frame--wide' : ''}`}
+                role="listitem"
+                className={`program-photo-card ${isSelected ? 'is-selected' : ''}`}
               >
-                <header className="service-frame__bar">
-                  <div className="service-frame__bar-title">
-                    <span className="mono-code service-frame__code">{program.code}</span>
-                    <h3>{program.title}</h3>
-                  </div>
-
-                  <div
-                    className="intensity-squares"
-                    aria-label={`Intensity level: ${program.intensity}`}
-                    title={program.intensity}
-                  >
-                    {[1, 2, 3].map((dot) => (
-                      <span
-                        key={dot}
-                        className={`intensity-squares__sq ${dot <= litDots ? 'is-lit' : ''}`}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                </header>
-
-                <div className="service-frame__media">
+                <button
+                  type="button"
+                  className="program-photo-card__hit"
+                  aria-pressed={isSelected}
+                  aria-label={`Select ${program.title} details`}
+                  onClick={() => setSelectedId(program.id)}
+                >
                   <img
                     src={media.src}
                     width={media.width}
@@ -115,83 +87,68 @@ export function ProgramsSection() {
                     alt={program.imageAlt}
                     loading="lazy"
                     decoding="async"
+                    className="program-photo-card__img"
                   />
-                  <div className="service-frame__scrim" aria-hidden="true" />
-                  <div className="service-frame__meta-float mono-code">
-                    <span>
-                      <Clock size={12} aria-hidden="true" /> {program.sessionLength}
+                  <div className="program-photo-card__scrim" aria-hidden="true" />
+
+                  <div className="program-photo-card__top">
+                    <span className="program-photo-card__pill mono-code">
+                      {program.sessionLength}
                     </span>
-                    <span>
-                      <Flame size={12} aria-hidden="true" /> {program.intensity}
-                    </span>
+                    <span className="program-photo-card__intensity">{program.intensity}</span>
                   </div>
-                </div>
 
-                <div className="service-frame__body">
-                  <p className="service-frame__subtitle">{program.subtitle}</p>
-                  <p className="service-frame__summary">{program.summary}</p>
-
-                  <ul className="service-frame__tags" aria-label={`${program.title} focus areas`}>
-                    {program.focusAreas.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-
-                  <div className="service-frame__footer">
-                    <WhatsAppButton
-                      message={program.whatsappPrompt}
-                      variant="edge"
-                      size="sm"
-                      className="service-frame__cta"
+                  <div className="program-photo-card__bottom">
+                    <div>
+                      <h3 className="program-photo-card__title">{program.title}</h3>
+                      <p className="program-photo-card__sub">{program.subtitle}</p>
+                    </div>
+                    <span
+                      className={`program-photo-card__orb ${isSelected ? 'is-active' : ''}`}
+                      aria-hidden="true"
                     >
-                      Enquire on WhatsApp
-                    </WhatsAppButton>
+                      <ArrowUpRight size={17} />
+                    </span>
                   </div>
-                </div>
+                </button>
               </article>
             );
           })}
         </div>
 
-        {/* Editorial Asymmetric Feature Band ("BUILT FOR RESULTS" inspired by MP4 00:12–00:14) */}
-        <div className="editorial-spotlight">
-          <div className="editorial-spotlight__thumb">
-            <img
-              src={MEDIA_ASSETS.transformation.src}
-              width={MEDIA_ASSETS.transformation.width}
-              height={MEDIA_ASSETS.transformation.height}
-              alt="Focused transformation kettlebell session at MUSCLE DYNAMIC GYM"
-              loading="lazy"
-              decoding="async"
-            />
+        {/* Live Selected Program Dossier & Instant WhatsApp Enquiry Bar */}
+        <div className="program-dossier" aria-live="polite">
+          <div className="program-dossier__main">
+            <div className="program-dossier__meta">
+              <span className="mono-code program-dossier__code">{selectedProgram.code}</span>
+              <span className="program-dossier__spec">
+                <Clock size={14} aria-hidden="true" />
+                {selectedProgram.sessionLength}
+              </span>
+              <span className="program-dossier__spec">
+                <Flame size={14} aria-hidden="true" />
+                {selectedProgram.intensity}
+              </span>
+            </div>
+
+            <h3 className="program-dossier__title">{selectedProgram.title}</h3>
+            <p className="program-dossier__summary">{selectedProgram.summary}</p>
+
+            <ul className="program-dossier__tags" aria-label={`${selectedProgram.title} focus areas`}>
+              {selectedProgram.focusAreas.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
           </div>
 
-          <div className="editorial-spotlight__copy">
-            <p className="section-kicker">Built For Results</p>
-            <h3 className="editorial-spotlight__title">
-              <span className="text-accent">PROFESSIONAL GUIDANCE</span> AND SUPPORT FOR EVERY FITNESS JOURNEY.
-            </h3>
-            <p className="editorial-spotlight__text">
-              Whether you are touching a barbell for the first time or sharpening competitive hypertrophy splits, <span translate="no">{SITE_CONFIG.brand.name}</span> pairs structured programming with real floor coaching.
-            </p>
+          <div className="program-dossier__cta">
             <WhatsAppButton
-              message={SITE_CONFIG.whatsappPresets.personalTraining}
-              variant="edge"
-              size="md"
+              message={selectedProgram.whatsappPrompt}
+              variant="primary"
+              size="lg"
             >
-              Book Personal Coaching
+              Enquire: {selectedProgram.title}
             </WhatsAppButton>
-          </div>
-
-          <div className="editorial-spotlight__hero-photo">
-            <img
-              src={MEDIA_ASSETS.personal.src}
-              width={MEDIA_ASSETS.personal.width}
-              height={MEDIA_ASSETS.personal.height}
-              alt="Strength coach guiding heavy barbell squat setup at MUSCLE DYNAMIC GYM"
-              loading="lazy"
-              decoding="async"
-            />
           </div>
         </div>
       </div>

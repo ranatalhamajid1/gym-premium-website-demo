@@ -1,8 +1,10 @@
 import { Navbar } from './components/Navbar';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HeroSection } from './sections/HeroSection';
-import { PhilosophySection } from './sections/PhilosophySection';
+import { AboutSection } from './sections/AboutSection';
+import { ExperienceSection } from './sections/ExperienceSection';
 import { ProgramsSection } from './sections/ProgramsSection';
+import { WhyUsSection } from './sections/WhyUsSection';
 import { CoachesSection } from './sections/CoachesSection';
 import { MembershipSection } from './sections/MembershipSection';
 import { GallerySection } from './sections/GallerySection';
@@ -16,8 +18,10 @@ export function App() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <PhilosophySection />
+        <AboutSection />
+        <ExperienceSection />
         <ProgramsSection />
+        <WhyUsSection />
         <CoachesSection />
         <MembershipSection />
         <GallerySection />

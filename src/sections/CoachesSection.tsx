@@ -1,30 +1,29 @@
 import { Calendar, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { MEDIA_ASSETS } from '../assets/media';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { WhatsAppIcon } from '../components/WhatsAppButton';
+import { WhatsAppButton } from '../components/WhatsAppButton';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export function CoachesSection() {
-  const { ref: sectionRef, visible } = useScrollReveal<HTMLElement>(0.08);
+  const { ref, visible } = useScrollReveal<HTMLElement>(0.08);
 
   return (
     <section
       id="coaches"
-      ref={sectionRef}
-      className={`section coaches ${visible ? 'is-revealed' : ''}`}
+      ref={ref}
+      className={`section coaches-section ${visible ? 'is-revealed' : ''}`}
       aria-labelledby="coaches-heading"
     >
       <div className="container">
-        <div className="section-header section-header--split">
+        <div className="coaches-head">
           <div>
-            <p className="section-kicker">Meet Our Experts</p>
-            <h2 id="coaches-heading" className="section-title">
-              <span className="text-accent">MEET THE TEAM</span> DRIVING YOUR TRANSFORMATION.
+            <p className="editorial-label">Personal Training &amp; Coaches</p>
+            <h2 id="coaches-heading" className="section-heading">
+              GUIDANCE THAT TURNS <span className="text-accent">EFFORT</span> INTO RESULTS.
             </h2>
           </div>
           <div>
-            <p className="section-lead">{SITE_CONFIG.coaches.sectionSubtitle}</p>
+            <p className="section-sub">{SITE_CONFIG.coaches.sectionSubtitle}</p>
             <p className="demo-config-note">
               <ShieldCheck size={15} aria-hidden="true" />
               <span>{SITE_CONFIG.coaches.sampleNotice}</span>
@@ -32,31 +31,12 @@ export function CoachesSection() {
           </div>
         </div>
 
-        <div className="experts-grid">
-          {SITE_CONFIG.coaches.profiles.map((coach, idx) => {
+        <div className="coaches-grid">
+          {SITE_CONFIG.coaches.profiles.map((coach) => {
             const portrait = MEDIA_ASSETS[coach.imageKey];
-            const waUrl = buildWhatsAppUrl(
-              `Hi ${SITE_CONFIG.brand.name}, I would like to book a 1-on-1 Personal Training consultation for ${coach.role}.`
-            );
-
             return (
-              <article key={coach.id} className="expert-frame">
-                <header className="expert-frame__head">
-                  <div>
-                    <h3 className="expert-frame__name">{coach.name}</h3>
-                    <p className="expert-frame__role mono-code">{coach.role}</p>
-                  </div>
-                  <div className="intensity-squares" aria-hidden="true">
-                    {[0, 1, 2].map((sq) => (
-                      <span
-                        key={sq}
-                        className={`intensity-squares__sq ${sq <= idx ? 'is-lit' : ''}`}
-                      />
-                    ))}
-                  </div>
-                </header>
-
-                <div className="expert-frame__media">
+              <article key={coach.id} className="coach-editorial-card">
+                <div className="coach-editorial-card__media">
                   <img
                     src={portrait.src}
                     width={portrait.width}
@@ -65,30 +45,36 @@ export function CoachesSection() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="expert-frame__scrim" aria-hidden="true" />
-
-                  <span className="expert-frame__sample mono-code">
+                  <div className="coach-editorial-card__scrim" aria-hidden="true" />
+                  <span className="coach-editorial-card__badge mono-code">
                     SAMPLE · EDITABLE
                   </span>
-
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="expert-frame__wa-dock"
-                    aria-label={`Book Personal Training with ${coach.name} on WhatsApp`}
-                  >
-                    <WhatsAppIcon size={16} />
-                    <span>Book 1-on-1</span>
-                  </a>
                 </div>
 
-                <div className="expert-frame__body">
-                  <p className="expert-frame__bio">{coach.bio}</p>
-                  <div className="expert-frame__meta">
+                <div className="coach-editorial-card__body">
+                  <span className="coach-editorial-card__role">{coach.role}</span>
+                  <h3 className="coach-editorial-card__name">{coach.name}</h3>
+                  <p className="coach-editorial-card__bio">{coach.bio}</p>
+
+                  <ul className="coach-editorial-card__pills" aria-label={`${coach.name} specialties`}>
+                    {coach.focusTags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+
+                  <div className="coach-editorial-card__meta">
                     <Calendar size={14} aria-hidden="true" />
                     <span>{coach.availability}</span>
                   </div>
+
+                  <WhatsAppButton
+                    message={`Hi ${SITE_CONFIG.brand.name}, I would like to enquire about 1-on-1 Personal Training for ${coach.role}.`}
+                    variant="charcoal"
+                    size="sm"
+                    className="coach-editorial-card__cta"
+                  >
+                    Book 1-on-1 Coaching
+                  </WhatsAppButton>
                 </div>
               </article>
             );

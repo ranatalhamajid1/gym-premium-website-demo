@@ -1,4 +1,5 @@
 import heroImg from './images/hero.webp';
+import heroAthleteImg from './images/heroAthlete.webp';
 import galleryInteriorImg from './images/galleryInterior.webp';
 import strengthImg from './images/strength.webp';
 import bodybuildingImg from './images/bodybuilding.webp';
@@ -18,6 +19,7 @@ export interface MediaAsset {
 
 export const MEDIA_ASSETS = {
   hero: { src: heroImg, width: 1376, height: 768 },
+  heroAthlete: { src: heroAthleteImg, width: 1000, height: 1080 },
   galleryInterior: { src: galleryInteriorImg, width: 1376, height: 768 },
   strength: { src: strengthImg, width: 1100, height: 821 },
   bodybuilding: { src: bodybuildingImg, width: 1100, height: 821 },

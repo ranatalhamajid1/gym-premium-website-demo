@@ -6,13 +6,12 @@ import { WhatsAppIcon } from '../components/WhatsAppButton';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 type CategoryFilter = 'All' | ScheduleSession['category'];
-
 const CATEGORIES: CategoryFilter[] = ['All', 'Strength', 'Bodybuilding', 'Functional', 'HIIT', 'Coaching'];
 
 export function ScheduleSection() {
   const [selectedDayIdx, setSelectedDayIdx] = useState<number>(0);
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('All');
-  const { ref: sectionRef, visible } = useScrollReveal<HTMLElement>(0.08);
+  const { ref, visible } = useScrollReveal<HTMLElement>(0.08);
 
   const days = SITE_CONFIG.schedule.days;
   const activeDay = days[selectedDayIdx] ?? days[0];
@@ -40,20 +39,20 @@ export function ScheduleSection() {
   return (
     <section
       id="schedule"
-      ref={sectionRef}
-      className={`section schedule ${visible ? 'is-revealed' : ''}`}
+      ref={ref}
+      className={`section schedule-section ${visible ? 'is-revealed' : ''}`}
       aria-labelledby="schedule-heading"
     >
       <div className="container">
-        <div className="section-header section-header--split">
+        <div className="schedule-head">
           <div>
-            <p className="section-kicker">Club Timetable</p>
-            <h2 id="schedule-heading" className="section-title">
-              {SITE_CONFIG.schedule.sectionTitle}
+            <p className="editorial-label">Weekly Timetable</p>
+            <h2 id="schedule-heading" className="section-heading">
+              WEEKLY <span className="text-accent">TRAINING</span> SCHEDULE.
             </h2>
           </div>
           <div>
-            <p className="section-lead">{SITE_CONFIG.schedule.sectionSubtitle}</p>
+            <p className="section-sub">{SITE_CONFIG.schedule.sectionSubtitle}</p>
             <p className="demo-config-note">
               <CalendarClock size={15} aria-hidden="true" />
               <span>{SITE_CONFIG.schedule.sampleNotice}</span>
@@ -74,12 +73,12 @@ export function ScheduleSection() {
                   aria-selected={isSelected}
                   aria-controls="schedule-tabpanel"
                   tabIndex={isSelected ? 0 : -1}
-                  className={`day-tab ${isSelected ? 'is-selected' : ''}`}
+                  className={`day-pill ${isSelected ? 'is-selected' : ''}`}
                   onClick={() => setSelectedDayIdx(idx)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 >
-                  <span className="day-tab__short">{dayObj.day}</span>
-                  <span className="day-tab__count mono-code">{dayObj.sessions.length}</span>
+                  <span>{dayObj.day}</span>
+                  <span className="day-pill__count mono-code">{dayObj.sessions.length}</span>
                 </button>
               );
             })}
@@ -91,7 +90,7 @@ export function ScheduleSection() {
                 key={cat}
                 type="button"
                 aria-pressed={categoryFilter === cat}
-                className={`filter-chip ${categoryFilter === cat ? 'is-active' : ''}`}
+                className={`cat-pill ${categoryFilter === cat ? 'is-active' : ''}`}
                 onClick={() => setCategoryFilter(cat)}
               >
                 {cat}
@@ -104,60 +103,58 @@ export function ScheduleSection() {
           id="schedule-tabpanel"
           role="tabpanel"
           aria-labelledby={`schedule-tab-${activeDay.day}`}
-          className="schedule-ledger"
+          className="schedule-card"
         >
-          <div className="schedule-ledger__header">
-            <h3 className="schedule-ledger__day">{activeDay.fullDay}</h3>
-            <span className="mono-code schedule-ledger__meta">
-              {filteredSessions.length} {filteredSessions.length === 1 ? 'BLOCK' : 'BLOCKS'} SCHEDULED
+          <div className="schedule-card__head">
+            <h3>{activeDay.fullDay}</h3>
+            <span className="mono-code">
+              {filteredSessions.length} {filteredSessions.length === 1 ? 'SESSION' : 'SESSIONS'}
             </span>
           </div>
 
           {filteredSessions.length === 0 ? (
             <div className="schedule-empty">
               <p>
-                No dedicated <strong>{categoryFilter}</strong> blocks scheduled on {activeDay.fullDay}. Open iron floor remains accessible during club hours.
+                No dedicated <strong>{categoryFilter}</strong> blocks on {activeDay.fullDay}. Open iron floor remains accessible during club hours.
               </p>
               <button
                 type="button"
-                className="btn btn--steel btn--sm"
+                className="btn btn--charcoal btn--sm"
                 onClick={() => setCategoryFilter('All')}
               >
-                Show All {activeDay.fullDay} Blocks
+                Show All {activeDay.fullDay} Sessions
               </button>
             </div>
           ) : (
-            <ul className="schedule-rows">
+            <ul className="schedule-list">
               {filteredSessions.map((session) => {
                 const waLink = buildWhatsAppUrl(
-                  `Hi ${SITE_CONFIG.brand.name}, I would like to reserve or enquire about "${session.program}" on ${activeDay.fullDay} (${session.time}).`
+                  `Hi ${SITE_CONFIG.brand.name}, I would like to reserve "${session.program}" on ${activeDay.fullDay} (${session.time}).`
                 );
                 return (
                   <li key={session.id} className="schedule-row">
-                    <div className="schedule-row__time mono-code">{session.time}</div>
+                    <span className="schedule-row__time mono-code">{session.time}</span>
                     <div className="schedule-row__info">
-                      <h4 className="schedule-row__title">{session.program}</h4>
-                      <div className="schedule-row__sub">
-                        <span className="schedule-row__category">{session.category}</span>
+                      <h4>{session.program}</h4>
+                      <div className="schedule-row__meta">
+                        <span className="schedule-row__cat">{session.category}</span>
                         <span className="schedule-row__zone">
                           <MapPin size={13} aria-hidden="true" />
                           {session.zone}
                         </span>
                       </div>
                     </div>
-                    <div className="schedule-row__intensity mono-code">{session.intensity}</div>
-                    <div className="schedule-row__action">
-                      <a
-                        href={waLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="schedule-reserve-link"
-                        aria-label={`Reserve ${session.program} on ${activeDay.fullDay} via WhatsApp`}
-                      >
-                        <WhatsAppIcon size={15} />
-                        <span>Reserve Slot</span>
-                      </a>
-                    </div>
+                    <span className="schedule-row__intensity mono-code">{session.intensity}</span>
+                    <a
+                      href={waLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="schedule-book-pill"
+                      aria-label={`Reserve ${session.program} on ${activeDay.fullDay} via WhatsApp`}
+                    >
+                      <WhatsAppIcon size={15} />
+                      <span>Reserve</span>
+                    </a>
                   </li>
                 );
               })}

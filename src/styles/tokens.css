@@ -1,46 +1,56 @@
 /* ==========================================================================
-   MUSCLE DYNAMIC GYM — Architectural Design System Tokens
-   Brutalist Industrial Graphite · Forged Steel · Electric Forge Orange
+   MUSCLE DYNAMIC GYM — Reference-Aligned Design System Tokens
+   Near Black (#101114) · Charcoal (#202229) · Warm White (#F5F3EF)
+   Burnt Orange (#F04B20) · Deep Brown (#27150F) · Subtle Lime Micro-Accent
    ========================================================================== */
 
 :root {
-  /* Core Palette (6 Deliberate Architectural Tokens) */
-  --bg-void: #07080a;
-  --bg-iron: #101216;
-  --bg-steel: #171a20;
-  --bg-steel-hover: #1e222a;
-  --ink-bone: #f4f1ea;
-  --ink-ash: #a5aab4;
-  --ink-muted: #767c87;
-  --accent-forge: #ff5500;
-  --accent-forge-bright: #ff6e24;
-  --accent-forge-soft: rgba(255, 85, 0, 0.14);
-  --accent-forge-border: rgba(255, 85, 0, 0.42);
-  --ink-on-accent: #07080a;
+  /* Primary Brand Palette */
+  --bg-void: #101114;
+  --bg-charcoal: #202229;
+  --bg-charcoal-deep: #17181d;
+  --bg-espresso: #27150f;
+  --ink-white: #f5f3ef;
+  --ink-muted: #92929a;
+  --ink-soft: #c9c7c3;
 
-  /* Structural Steel Hairlines & Elevation */
-  --line-subtle: rgba(244, 241, 234, 0.09);
-  --line-steel: rgba(244, 241, 234, 0.17);
-  --line-bright: rgba(244, 241, 234, 0.32);
-  --shadow-deep: 0 28px 64px rgba(0, 0, 0, 0.65);
-  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.5);
+  /* Dominant Brand & CTA Accent */
+  --accent-orange: #f04b20;
+  --accent-orange-bright: #ff6238;
+  --accent-orange-deep: #c93914;
+  --accent-orange-glow: rgba(240, 75, 32, 0.34);
+  --accent-orange-soft: rgba(240, 75, 32, 0.14);
+  --ink-on-orange: #ffffff;
+
+  /* Controlled Micro Experimental Accent (FitGuide-inspired small signal markers only) */
+  --accent-lime: #d8ff3e;
+
+  /* Warm Translucent Borders & Elevation */
+  --border-warm: rgba(255, 255, 255, 0.12);
+  --border-warm-strong: rgba(255, 255, 255, 0.22);
+  --border-orange: rgba(240, 75, 32, 0.48);
+  --shadow-hero: 0 32px 80px rgba(0, 0, 0, 0.65);
+  --shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-orange: 0 12px 32px rgba(240, 75, 32, 0.32);
 
   /* Typography */
-  --font-display: 'Barlow Condensed', 'Impact', 'Arial Narrow', sans-serif;
-  --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Layout Scale */
-  --container-max: 1360px;
-  --gutter: clamp(1.25rem, 4vw, 3.25rem);
-  --section-py: clamp(4.5rem, 8.5vw, 8.5rem);
-  --header-h: 76px;
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --gutter: clamp(1.15rem, 3.8vw, 2.75rem);
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
 
-  /* Architectural Geometry (Sharp, machined chamfers — zero generic bubbly radii) */
-  --radius-sharp: 2px;
-  --radius-sm: 4px;
+  /* Rounded Editorial Geometry (Reference-Aligned) */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
 
-  /* Easing Curves (Purposeful, weighted industrial kinetics) */
+  /* Motion Curves */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
