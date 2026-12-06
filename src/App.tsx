@@ -1,4 +1,5 @@
 import { Navbar } from './components/Navbar';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
@@ -15,6 +16,7 @@ import { FooterSection } from './sections/FooterSection';
 export function App() {
   return (
     <div className="app-shell">
+      <ScrollProgressBar />
       <Navbar />
       <main id="main-content">
         <HeroSection />

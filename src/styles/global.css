@@ -2888,3 +2888,471 @@ code {
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   60 / 120 FPS GPU-Composited Motion System (transform & opacity ONLY)
+   - Choreographed Hero Curtain Entrance & Kinetic Word-Slot Rotation
+   - Specular Shimmer Sweep on "BUILD YOUR LEGACY."
+   - Top Scroll Progress Bar, Breathing Studio Halo, Choreographed Scroll Staggers
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Top Scroll Progress Hairline (GPU scaleX only) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-orange) 0%, #ff8559 75%, var(--accent-lime) 100%);
+  will-change: transform;
+}
+
+/* Hero Masked Curtain Reveal & Kinetic Rotating Power Word */
+.headline-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.06em;
+}
+
+.hero-headline__line--1 {
+  animation: hero-curtain-up 740ms var(--ease-expo) 90ms both;
+}
+
+.hero-headline__line--2 {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  animation: hero-curtain-up 780ms var(--ease-expo) 210ms both;
+}
+
+.hero-headline__prefix {
+  color: var(--ink-white);
+}
+
+.kinetic-word-slot {
+  position: relative;
+  display: inline-grid;
+  vertical-align: baseline;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.kinetic-word {
+  grid-area: 1 / 1;
+  display: inline-block;
+  background: linear-gradient(
+    105deg,
+    #ff693c 0%,
+    #ff9f7c 32%,
+    #ffffff 50%,
+    #ff7d52 68%,
+    #f04b20 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 620ms var(--ease-expo), opacity 480ms ease;
+  will-change: transform, opacity;
+}
+
+.kinetic-word.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0%, 0);
+  animation: headline-shimmer 4.2s linear infinite;
+}
+
+.kinetic-word.is-exiting {
+  opacity: 0;
+  transform: translate3d(0, -108%, 0);
+}
+
+.kinetic-word.is-waiting {
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+  transition: none;
+}
+
+/* Kinetic Glowing Underline Beam beneath the active rotating word */
+.kinetic-word__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.03em;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-orange) 0%, #ffb092 55%, var(--accent-lime) 100%);
+  transform-origin: left center;
+  animation: beam-pulse 2.8s var(--ease-expo) infinite;
+}
+
+@keyframes hero-curtain-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes headline-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes beam-pulse {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.25;
+  }
+  18% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  82% {
+    transform: scaleX(1);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scaleX(0.08);
+    opacity: 0;
+  }
+}
+
+/* Orchestrated Hero Entrance Stagger (single cohesive load sequence) */
+.hero-enter {
+  animation: fade-rise 680ms var(--ease-expo) both;
+}
+
+.hero-enter--1 {
+  animation-delay: 40ms;
+}
+
+.hero-enter--2 {
+  animation-delay: 320ms;
+}
+
+.hero-enter--3 {
+  animation-delay: 420ms;
+}
+
+.hero-enter--4 {
+  animation-delay: 520ms;
+}
+
+.hero-enter--5 {
+  animation-delay: 620ms;
+}
+
+.hero-enter--subject {
+  animation: subject-reveal 900ms var(--ease-expo) 180ms both;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subject-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Subtle 60fps Athlete Breathing Float & Studio Rim Halo Pulse */
+.hero-subject-float {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: athlete-breathe 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes athlete-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.hero-subject-halo {
+  animation: halo-breathe 5.4s ease-in-out infinite;
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+/* Hero CTA & Editorial Micro-Motion */
+.cta-chevrons,
+.cta-orb-arrow {
+  transition: transform 220ms var(--ease-snap);
+}
+
+.btn--primary:hover .cta-chevrons {
+  transform: translate3d(4px, 0, 0);
+}
+
+.hero-secondary-cta:hover .hero-secondary-cta__orb {
+  transform: scale(1.08);
+}
+
+.hero-secondary-cta:hover .cta-orb-arrow {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.hero-secondary-cta__orb {
+  transition: transform 220ms var(--ease-snap);
+}
+
+.strip-sparkle {
+  animation: sparkle-spin 12s linear infinite;
+}
+
+@keyframes sparkle-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Choreographed 60fps Scroll-Triggered Section & Child Staggers */
+.section .section-heading,
+.section .about-story,
+.section .about-orange-panel,
+.section .experience-cinema,
+.section .program-dossier,
+.section .whyus-photo-card,
+.section .final-cta-banner {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 640ms var(--ease-expo), transform 640ms var(--ease-expo);
+}
+
+.section.is-revealed .section-heading,
+.section.is-revealed .about-story,
+.section.is-revealed .about-orange-panel,
+.section.is-revealed .experience-cinema,
+.section.is-revealed .program-dossier,
+.section.is-revealed .whyus-photo-card,
+.section.is-revealed .final-cta-banner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.section.is-revealed .about-orange-panel {
+  transition-delay: 110ms;
+}
+
+/* Staggered Card Entrances (composited transform + opacity only) */
+.pillar-pill-card,
+.coach-editorial-card,
+.plan-card,
+.env-tile,
+.whyus-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 580ms var(--ease-expo),
+    transform 580ms var(--ease-expo),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.section.is-revealed .pillar-pill-card,
+.section.is-revealed .coach-editorial-card,
+.section.is-revealed .plan-card,
+.section.is-revealed .env-tile,
+.section.is-revealed .whyus-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.section.is-revealed .pillar-pill-card:nth-child(2),
+.section.is-revealed .coach-editorial-card:nth-child(2),
+.section.is-revealed .plan-card:nth-child(2),
+.section.is-revealed .env-tile:nth-child(2),
+.section.is-revealed .whyus-item:nth-child(2) {
+  transition-delay: 75ms;
+}
+
+.section.is-revealed .pillar-pill-card:nth-child(3),
+.section.is-revealed .coach-editorial-card:nth-child(3),
+.section.is-revealed .plan-card:nth-child(3),
+.section.is-revealed .env-tile:nth-child(3),
+.section.is-revealed .whyus-item:nth-child(3) {
+  transition-delay: 150ms;
+}
+
+.section.is-revealed .pillar-pill-card:nth-child(4),
+.section.is-revealed .env-tile:nth-child(4),
+.section.is-revealed .whyus-item:nth-child(4) {
+  transition-delay: 225ms;
+}
+
+.section.is-revealed .env-tile:nth-child(5) {
+  transition-delay: 280ms;
+}
+
+.section.is-revealed .env-tile:nth-child(6) {
+  transition-delay: 335ms;
+}
+
+/* Hover lifts override stagger delay so hover always responds instantly */
+.section.is-revealed .pillar-pill-card:hover,
+.section.is-revealed .coach-editorial-card:hover {
+  transition-delay: 0ms;
+  transform: translate3d(0, -5px, 0);
+}
+
+/* Smooth Accordion & Panel Swaps */
+.whyus-item__body {
+  animation: panel-fade 280ms var(--ease-expo) both;
+}
+
+.experience-cinema__img {
+  animation: image-fade 420ms var(--ease-expo) both;
+}
+
+@keyframes panel-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes image-fade {
+  from {
+    opacity: 0.4;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Subtle Gloss Light Sweep across Bold Burnt-Orange Manifesto Panel */
+.about-orange-panel::after {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-110%, 0, 0);
+  pointer-events: none;
+  animation: panel-sweep 7.5s var(--ease-expo) 1.4s infinite;
+}
+
+@keyframes panel-sweep {
+  0%,
+  70% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+/* Strict Reduced-Motion Accessibility Guardrail */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .kinetic-word__beam,
+  .about-orange-panel::after {
+    display: none;
+  }
+
+  .hero-headline__line--1,
+  .hero-headline__line--2,
+  .hero-enter,
+  .hero-enter--subject,
+  .hero-subject-float,
+  .hero-subject-halo,
+  .kinetic-word.is-active,
+  .strip-sparkle {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .section .section-heading,
+  .section .about-story,
+  .section .about-orange-panel,
+  .section .experience-cinema,
+  .section .program-dossier,
+  .section .whyus-photo-card,
+  .section .final-cta-banner,
+  .pillar-pill-card,
+  .coach-editorial-card,
+  .plan-card,
+  .env-tile,
+  .whyus-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
