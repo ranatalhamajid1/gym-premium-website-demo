@@ -1,0 +1,9 @@
+Hi! I've prepared a custom website concept for MUSCLE DYNAMIC GYM to show how your online presence can look with a bold, high-end fitness brand design.
+
+It includes a 3D-inspired hero experience, interactive training programs, coaching showcase, flexible membership selector, facility gallery, weekly schedule, and direct WhatsApp membership & personal training enquiries—fully responsive across mobile and desktop.
+
+You can preview the live demo here:
+
+https://muscle-dynamic-gym-demo.netlify.app
+
+Every detail (official WhatsApp number, location pin, pricing, timings, and trainer profiles) is set up so we can plug in your exact club information quickly. Have a look and let me know what you think!
