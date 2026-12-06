@@ -11,10 +11,10 @@
 | Item | Details |
 | :--- | :--- |
 | **Production URL** | https://muscle-dynamic-gym-demo.netlify.app |
-| **Immutable Deploy Permalink** | https://6b1568cdbb6a08d08ca31e5b--muscle-dynamic-gym-demo.netlify.app |
+| **Immutable Deploy Permalink** | https://6b156f8bb9fcaad83cac1fe0--muscle-dynamic-gym-demo.netlify.app |
 | **Netlify Site ID** | `4b981ae5-4442-4e2a-b07a-648745fe4d0c` |
 | **Netlify Project Name** | `muscle-dynamic-gym-demo` (dedicated new project; existing projects untouched) |
-| **Latest Verified Deploy ID** | `6b1568cdbb6a08d08ca31e5b` |
+| **Latest Verified Deploy ID** | `6b156f8bb9fcaad83cac1fe0` |
 | **Netlify Build Settings** | Build command: `npm run build` · Publish directory: `dist` · Node `22` (`netlify.toml`) |
 | **Visitor Access Controls** | Public access enabled (`requiresPassword: false`, `requiresSSOTeamLogin: false`) |
 | **GitHub Repository** | https://github.com/ranatalhamajid1/gym-premium-website-demo (public) |
